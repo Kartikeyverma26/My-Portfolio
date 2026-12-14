@@ -37,7 +37,7 @@ export default function Hero() {
         <div className="relative z-10 mx-auto max-w-4xl text-center">
           <p className="hero-availability mb-6">
             <span className="availability-dot" />
-            Open to software engineering internships
+            Open to Internships & Jobs
           </p>
 
           <h1
