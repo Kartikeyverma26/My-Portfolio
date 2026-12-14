@@ -1,45 +1,130 @@
 # Portfolio
 
-A clean, minimal personal portfolio website built with React + Vite.
+A responsive personal portfolio website built with React, Vite, and Tailwind CSS. It includes a hero section, profile information, skills, education, projects, and a contact form.
 
-## Quick start
+## Features
 
-```bash
-npm install
-npm run dev
-```
+- Responsive single-page layout
+- Dark portfolio theme with animated section entrances
+- Skills organized by category
+- Education and project cards
+- GitHub, LinkedIn, email, and resume links
+- Contact form powered by EmailJS
+- Toast notifications for form submission status
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+## Tech stack
 
-## Customizing content
+- React 18
+- Vite 6
+- Tailwind CSS 4
+- EmailJS Browser SDK
+- React Icons
+- Sonner
 
-Everything is in one file — **`src/data/portfolioData.js`**:
+## Prerequisites
 
-- `personalInfo` — name, title, bio, location, email
-- `skills` — categories and items (add/remove categories freely)
-- `experience` — work history with bullets
-- `education` — school, degree, GPA, coursework
-- `projects` — title, description, tech stack, GitHub/demo links
-- `socialLinks` — GitHub, LinkedIn, email
+- Node.js 18 or newer
+- npm
 
-## Activating the contact form (EmailJS)
+## Getting started
 
-1. Create a free account at [emailjs.com](https://emailjs.com)
-2. Create a **Service** and a **Template** in the dashboard
-3. Create a `.env` file in the project root:
+1. Install dependencies:
 
-```
+   ```bash
+   npm install
+   ```
+
+2. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+3. Open the local URL printed by Vite (normally [http://localhost:5173](http://localhost:5173)).
+
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create an optimized production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+
+## Customizing the portfolio
+
+Most portfolio content is stored in [`src/data/portfolioData.js`](src/data/portfolioData.js).
+
+| Export | Purpose |
+| --- | --- |
+| `personalInfo` | Name, title, tagline, bio, location, email, and avatar initials |
+| `skills` | Skill categories and their items |
+| `experience` | Work experience entries |
+| `education` | Schools, degrees, years, and GPA |
+| `projects` | Project titles, descriptions, technologies, images, and links |
+| `socialLinks` | GitHub, LinkedIn, and email links |
+
+Projects can use a local image path or a remote image URL. Set `demo` to an empty string when a live demo is not available. Set `github` to `#` when a repository link is not available.
+
+The main page layout is composed in [`src/App.jsx`](src/App.jsx). Section components are in [`src/components/sections/`](src/components/sections/), and shared layout components are in [`src/components/layout/`](src/components/layout/).
+
+## Contact form setup
+
+The contact form uses EmailJS. Create an EmailJS account, service, and email template, then add the following values to a `.env` file in the project root:
+
+```env
 VITE_EMAILJS_SERVICE_ID=your_service_id
 VITE_EMAILJS_TEMPLATE_ID=your_template_id
 VITE_EMAILJS_PUBLIC_KEY=your_public_key
 ```
 
-4. Open `src/components/sections/Contact.jsx` and uncomment the `emailjs.sendForm` block
+Configure the EmailJS template to accept these form fields:
 
-## Build for production
+| Field name | Used for |
+| --- | --- |
+| `user_name` | Sender's name |
+| `user_email` | Sender's email |
+| `subject` | Message subject |
+| `message` | Message body |
+
+Restart the development server after changing `.env`.
+
+> Do not commit real EmailJS credentials or other secrets. Vite exposes variables prefixed with `VITE_` to browser code, so these values should not be treated as server-side secrets.
+
+## Production build
+
+Create the production build:
 
 ```bash
 npm run build
 ```
 
-Output goes to the `dist/` folder.
+The generated files are written to `dist/`. Deploy the contents of this folder to any static hosting service. To test the build locally:
+
+```bash
+npm run preview
+```
+
+If your hosting provider requires a different build command or output directory, use `npm run build` and `dist`, respectively.
+
+## Project structure
+
+```text
+.
+├── public/
+│   └── Kartikey-Verma.pdf
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── layout/
+│   │   ├── sections/
+│   │   └── ui/
+│   ├── data/
+│   │   └── portfolioData.js
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
