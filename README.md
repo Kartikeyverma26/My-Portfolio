@@ -1,348 +1,134 @@
-# Kartikey Verma | Personal Portfolio
+# Kartikey Verma · Developer Portfolio
 
-A modern, responsive personal portfolio built with **React, Vite, and Tailwind CSS**. Designed to showcase my technical skills, academic background, projects, and development journey through a clean and interactive interface.
+A single-page React portfolio with five projects you can try in the browser. Move a shipment through TradeX, publish a result in EduResult, or check out a library book. Each preview uses sample records, so you can experiment without an account.
 
-## ✨ Features
+[Live website](https://myportfolio-silk-nine-11.vercel.app/) ? [Project gallery](#projects) · [Screenshots](#screenshots) · [Run locally](#run-locally) · [Resume](public/Kartikey_Verma_Resume.pdf)
 
-- **Responsive Design** – Optimized for desktop, tablet, and mobile devices.
-- **Modern UI** – Clean dark theme with smooth animations and transitions.
-- **Hero Section** – Personal introduction and professional highlights.
-- **Skills Showcase** – Technical skills organized into categories.
-- **Education** – Academic background and qualifications.
-- **Projects** – Selected projects with descriptions, technologies, and links.
-- **Contact Form** – EmailJS-powered contact form for direct communication.
-- **Social Links** – Quick access to GitHub, LinkedIn, and email.
-- **Toast Notifications** – Real-time feedback for contact form submissions.
+![Portfolio home with Kartikey Verma's introduction and an illustrated stack connecting React, Spring Boot and MySQL](docs/screenshots/home.png)
 
-## 🛠️ Tech Stack
+## Projects
 
-| Technology | Purpose |
-|---|---|
-| React 18 | UI development |
-| Vite 6 | Development server and build tool |
-| Tailwind CSS 4 | Styling and responsive design |
-| EmailJS | Contact form integration |
-| React Icons | Icon library |
-| Sonner | Toast notifications |
+| Project | Try it | How it runs |
+| --- | --- | --- |
+| [TradeX](https://github.com/Kartikeyverma26/TradeX) | Search for EX-101, ship the order and mark it delivered. | React preview |
+| [EduResult](https://github.com/Kartikeyverma26/EduResult) | Search by student or course and toggle publication status. | React preview |
+| Library Management System | Find a title or author, check out a book and return it. | React preview |
+| [Notes & Tasks](https://github.com/Kartikeyverma26/Notes-Tasks) | Schedule and edit a task, then reload to see it again. | [Browser app](public/demos/notes) with local storage |
+| [Stone Paper Scissors](https://github.com/Kartikeyverma26/Stone-Paper-Scissors) | Play against the computer and track the score. | [Browser game](public/demos/game) |
 
-## 📁 Project Structure
+The three **Try preview** dialogs reset when closed. **Live demo** opens a standalone HTML, CSS and JavaScript app in a new tab. The technology icons on each card describe the original project.
 
-```text
-Portfolio/
-├── public/
-│   └── Kartikey-Verma.pdf
-├── src/
-│   ├── assets/
-│   ├── components/
-│   │   ├── layout/
-│   │   ├── sections/
-│   │   └── ui/
-│   ├── data/
-│   │   └── portfolioData.js
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── index.html
-├── package.json
-├── vite.config.js
-└── README.md
+## Screenshots
+
+Select an image to open it at full size.
+
+| About | Technical skills |
+| --- | --- |
+| [![Profile, background and coding practice](docs/screenshots/about.png)](docs/screenshots/about.png) | [![Six skill groups with technology icons](docs/screenshots/skills.png)](docs/screenshots/skills.png) |
+| **Education and resume** | **Contact** |
+| [![Degree progress, Java training and resume actions](docs/screenshots/education.png)](docs/screenshots/education.png) | [![Contact links and message form](docs/screenshots/contact.png)](docs/screenshots/contact.png) |
+
+<details>
+<summary>All five project cards</summary>
+
+![Project gallery featuring TradeX, EduResult, Library Management System, Notes and Tasks, and Stone Paper Scissors](docs/screenshots/projects.png)
+
+</details>
+
+<details>
+<summary>Mobile home and TradeX preview</summary>
+
+<a href="docs/screenshots/mobile-home.png"><img src="docs/screenshots/mobile-home.png" width="260" alt="Mobile navigation and hero layout"></a>
+<a href="docs/screenshots/trade-preview.png"><img src="docs/screenshots/trade-preview.png" width="460" alt="TradeX sample order search and shipment actions"></a>
+
+</details>
+
+## Run locally
+
+Use Node.js 22 or newer and npm. From the repository root, run the following commands.
+
+```sh
+npm ci
+npm run dev
 ```
 
-## 🚀 Getting Started
+Open the local URL printed by Vite. The portfolio, previews, downloads and browser demos work without EmailJS credentials.
 
-### Prerequisites
+### Configure the contact form
 
-- Node.js 18 or newer
-- npm
+1. Copy [.env.example](.env.example) to `.env.local` in the repository root.
+2. Fill in `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` and `VITE_EMAILJS_PUBLIC_KEY` from your EmailJS account.
+3. Configure the email template to use `{{user_name}}`, `{{user_email}}`, `{{subject}}` and `{{message}}`. The subject is optional.
+4. Restart Vite after changing local variables. For production, set the same variables before building.
 
-### Installation
+Vite includes `VITE_` values in the browser bundle. Use the EmailJS public key here. Keep private keys and account passwords out of the project.
 
-1. Clone the repository:
+### Build and preview
 
-   ```bash
-   git clone https://github.com/Kartikeyverma26/My-Portfolio.git
-   ```
-
-2. Navigate to the project directory:
-
-   ```bash
-   cd My-Portfolio
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-4. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-5. Open the local URL provided by Vite, usually `http://localhost:5173`.
-
-## 📜 Available Scripts
-
-| Command | Description |
-|---|---|
-| `npm run dev` | Start the development server |
-| `npm run build` | Generate an optimized production build |
-| `npm run preview` | Preview the production build locally |
-
-## ⚙️ Customization
-
-Portfolio content is primarily managed through:
-
-`src/data/portfolioData.js`
-
-The file contains the following exports:
-
-| Export | Description |
-|---|---|
-| `personalInfo` | Personal details, introduction, and profile information |
-| `skills` | Technical skills organized by category |
-| `experience` | Professional experience entries |
-| `education` | Academic qualifications and details |
-| `projects` | Project descriptions, technologies, images, and links |
-| `socialLinks` | GitHub, LinkedIn, and email links |
-
-The main application layout is defined in `src/App.jsx`.
-
-Reusable components are organized into:
-
-- `src/components/sections/` – Portfolio sections.
-- `src/components/layout/` – Shared layout components.
-- `src/components/ui/` – Reusable UI elements.
-
-## 📧 Contact Form Configuration
-
-The contact form uses EmailJS to handle email submissions.
-
-1. Create an account at [EmailJS](https://www.emailjs.com/).
-2. Configure an email service and template.
-3. Create a `.env` file in the project root.
-4. Add the following environment variables:
-
-   ```env
-   VITE_EMAILJS_SERVICE_ID=your_service_id
-   VITE_EMAILJS_TEMPLATE_ID=your_template_id
-   VITE_EMAILJS_PUBLIC_KEY=your_public_key
-   ```
-
-### Required Email Template Fields
-
-| Field | Description |
-|---|---|
-| `user_name` | Sender's name |
-| `user_email` | Sender's email address |
-| `subject` | Message subject |
-| `message` | Message content |
-
-Restart the development server after updating environment variables.
-
-**Security Note:** Never commit real credentials or secrets to GitHub. Variables prefixed with `VITE_` are exposed to client-side code and should not be considered private credentials.
-
-## 📦 Production Build
-
-Generate an optimized production build:
-
-```bash
+```sh
 npm run build
-```
-
-The generated files will be available in the `dist/` directory.
-
-To preview the production build locally:
-
-```bash
 npm run preview
 ```
 
-The project can be deployed to static hosting platforms such as Vercel or Netlify.
+Deploy the contents of `dist/` at the root of a static host. The resume links use an absolute path from the site root. The portfolio requires no separate application server or database.
 
-## 👨‍💻 Author
+## How it works
 
-**Kartikey Verma**
+React 18 and React DOM render the page. Vite 6 builds the app. Tailwind CSS 4 and custom CSS handle layout, colors and motion. React Icons supplies the icon set. The hero uses inline SVG and CSS animations, and section reveals use Intersection Observer. Reduced-motion preferences disable the continuous effects.
 
-Full-Stack Developer | Computer Science Student
-
-- GitHub: [@Kartikeyverma26](https://github.com/Kartikeyverma26)
-- Portfolio: [Live Website](# Kartikey Verma | Personal Portfolio
-
-A modern, responsive personal portfolio built with **React, Vite, and Tailwind CSS**. Designed to showcase my technical skills, academic background, projects, and development journey through a clean and interactive interface.
-
-## ✨ Features
-
-- **Responsive Design** – Optimized for desktop, tablet, and mobile devices.
-- **Modern UI** – Clean dark theme with smooth animations and transitions.
-- **Hero Section** – Personal introduction and professional highlights.
-- **Skills Showcase** – Technical skills organized into categories.
-- **Education** – Academic background and qualifications.
-- **Projects** – Selected projects with descriptions, technologies, and links.
-- **Contact Form** – EmailJS-powered contact form for direct communication.
-- **Social Links** – Quick access to GitHub, LinkedIn, and email.
-- **Toast Notifications** – Real-time feedback for contact form submissions.
-
-## 🛠️ Tech Stack
-
-| Technology | Purpose |
-|---|---|
-| React 18 | UI development |
-| Vite 6 | Development server and build tool |
-| Tailwind CSS 4 | Styling and responsive design |
-| EmailJS | Contact form integration |
-| React Icons | Icon library |
-| Sonner | Toast notifications |
-
-## 📁 Project Structure
-
-```text
-Portfolio/
-├── public/
-│   └── Kartikey-Verma.pdf
-├── src/
-│   ├── assets/
-│   ├── components/
-│   │   ├── layout/
-│   │   ├── sections/
-│   │   └── ui/
-│   ├── data/
-│   │   └── portfolioData.js
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── index.html
-├── package.json
-├── vite.config.js
-└── README.md
+```mermaid
+flowchart LR
+    Data[portfolioData.js] --> React[React portfolio]
+    React --> Sections[Profile, skills and education]
+    React --> Cards[Project cards]
+    Cards --> Samples[Sample dialogs in React]
+    Cards --> Demos[Standalone browser demos]
+    Demos -->|Notes and Tasks| Storage[Browser local storage]
+    React --> Form[Contact form]
+    Form --> Email[EmailJS]
 ```
 
-## 🚀 Getting Started
+### Contact form behavior
 
-### Prerequisites
-
-- Node.js 18 or newer
-- npm
-
-### Installation
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/Kartikeyverma26/My-Portfolio.git
-   ```
-
-2. Navigate to the project directory:
-
-   ```bash
-   cd My-Portfolio
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-4. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-5. Open the local URL provided by Vite, usually `http://localhost:5173`.
-
-## 📜 Available Scripts
-
-| Command | Description |
-|---|---|
-| `npm run dev` | Start the development server |
-| `npm run build` | Generate an optimized production build |
-| `npm run preview` | Preview the production build locally |
-
-## ⚙️ Customization
-
-Portfolio content is primarily managed through:
-
-`src/data/portfolioData.js`
-
-The file contains the following exports:
-
-| Export | Description |
-|---|---|
-| `personalInfo` | Personal details, introduction, and profile information |
-| `skills` | Technical skills organized by category |
-| `experience` | Professional experience entries |
-| `education` | Academic qualifications and details |
-| `projects` | Project descriptions, technologies, images, and links |
-| `socialLinks` | GitHub, LinkedIn, and email links |
-
-The main application layout is defined in `src/App.jsx`.
-
-Reusable components are organized into:
-
-- `src/components/sections/` – Portfolio sections.
-- `src/components/layout/` – Shared layout components.
-- `src/components/ui/` – Reusable UI elements.
-
-## 📧 Contact Form Configuration
-
-The contact form uses EmailJS to handle email submissions.
-
-1. Create an account at [EmailJS](https://www.emailjs.com/).
-2. Configure an email service and template.
-3. Create a `.env` file in the project root.
-4. Add the following environment variables:
-
-   ```env
-   VITE_EMAILJS_SERVICE_ID=your_service_id
-   VITE_EMAILJS_TEMPLATE_ID=your_template_id
-   VITE_EMAILJS_PUBLIC_KEY=your_public_key
-   ```
-
-### Required Email Template Fields
-
-| Field | Description |
-|---|---|
-| `user_name` | Sender's name |
-| `user_email` | Sender's email address |
-| `subject` | Message subject |
-| `message` | Message content |
-
-Restart the development server after updating environment variables.
-
-**Security Note:** Never commit real credentials or secrets to GitHub. Variables prefixed with `VITE_` are exposed to client-side code and should not be considered private credentials.
-
-## 📦 Production Build
-
-Generate an optimized production build:
-
-```bash
-npm run build
+```mermaid
+sequenceDiagram
+    participant User as Visitor
+    participant Form as Contact form
+    participant Service as EmailJS
+    User->>Form: Submit valid fields
+    Form->>Service: Send form using the configured template
+    alt Request succeeds
+        Service-->>Form: Success
+        Form-->>User: Show confirmation and clear fields
+    else Request fails
+        Service-->>Form: Error
+        Form-->>User: Keep the message and offer direct email
+    end
 ```
 
-The generated files will be available in the `dist/` directory.
+[Contact.jsx](src/components/sections/Contact.jsx) disables submission while a request is pending and uses Sonner for status messages.
 
-To preview the production build locally:
+## Updating the portfolio
 
-```bash
-npm run preview
-```
+| Change | Where to edit |
+| --- | --- |
+| Skills, project metadata, education and social links | [portfolioData.js](src/data/portfolioData.js) |
+| Introduction, biography and section copy | [Section components](src/components/sections) |
+| Project preview records and actions | [ProjectDemo.jsx](src/components/sections/ProjectDemo.jsx) |
+| Profile photo and training certificate | [src/assets](src/assets) |
+| Project card images | [public/projects](public/projects) |
+| Resume | Replace [the PDF](public/Kartikey_Verma_Resume.pdf) using the same filename, or update both [Navbar](src/components/layout/Navbar.jsx) and [Education](src/components/sections/Education.jsx). |
+| Theme and responsive layouts | [src/index.css](src/index.css) |
+| README screenshots | [docs/screenshots](docs/screenshots) |
 
-The project can be deployed to static hosting platforms such as Vercel or Netlify.
+## Author
 
-## 👨‍💻 Author
+Kartikey Verma ? [GitHub](https://github.com/Kartikeyverma26) ? [LinkedIn](https://www.linkedin.com/in/kartikey-verma-1121302b6/)
 
-**Kartikey Verma**
+## Project cover credits
 
-Full-Stack Developer | Computer Science Student
-
-- GitHub: [@Kartikeyverma26](https://github.com/Kartikeyverma26)
-- Portfolio: [Live Website](https://myportfolio-silk-nine-11.vercel.app/)
-- LinkedIn: [LinkedIn Profile](https://www.linkedin.com/in/kartikey-verma-1121302b6/)
-
----
-
-⭐ If you find this project useful, consider giving it a star!)
+- [TradeX on Pexels](https://www.pexels.com/photo/aerial-shot-of-a-container-ship-21050923/)
+- [EduResult on Pexels](https://www.pexels.com/photo/friends-throwing-their-graduation-caps-7972743/)
+- [Library Management System on Pexels](https://www.pexels.com/photo/books-in-shelves-in-library-2908976/)
+- [Notes & Tasks on Pexels](https://www.pexels.com/photo/organized-workspace-with-to-do-checklist-37116245/)
+- [Stone Paper Scissors on Pexels](https://www.pexels.com/photo/rocks-in-paper-and-scissor-12091110/)

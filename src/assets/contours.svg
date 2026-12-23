@@ -1,0 +1,28 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" fill="none">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#c5a572" stop-opacity=".26"/>
+      <stop offset=".48" stop-color="#c5a572" stop-opacity=".12"/>
+      <stop offset=".86" stop-color="#c5a572" stop-opacity="0"/>
+    </linearGradient>
+    <path id="curve" d="M-40 38 C190 72 94 355 365 362 S660 256 1030 535"/>
+  </defs>
+  <g stroke="url(#gold)" stroke-width="1.1">
+    <use href="#curve"/>
+    <use href="#curve" y="12"/>
+    <use href="#curve" y="25"/>
+    <use href="#curve" y="39"/>
+    <use href="#curve" y="54"/>
+    <use href="#curve" y="70"/>
+    <use href="#curve" y="87"/>
+    <use href="#curve" y="105"/>
+    <use href="#curve" y="124"/>
+    <use href="#curve" y="144"/>
+    <use href="#curve" y="165"/>
+    <use href="#curve" y="187"/>
+    <use href="#curve" y="210"/>
+    <use href="#curve" y="234"/>
+    <use href="#curve" y="259"/>
+    <use href="#curve" y="285"/>
+  </g>
+</svg>

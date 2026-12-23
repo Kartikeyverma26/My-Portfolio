@@ -1,45 +1,37 @@
-import React, { useEffect, useRef, useState } from 'react';
+﻿import React, { useLayoutEffect, useRef } from 'react'
 
-const shouldAnimateFirstVisit = (() => {
-  try {
-    if (window.localStorage.getItem('portfolio-intro-seen')) return false;
-    window.localStorage.setItem('portfolio-intro-seen', 'true');
-    return true;
-  } catch {
-    return true;
-  }
-})();
-
-export { shouldAnimateFirstVisit };
+const targets = '.section-heading, .section-description, .card-hover, .split-panel, .hero-copy > *, .stack-diagram, .footer-content'
 
 export default function FadeIn({ children, className = '' }) {
-  const [isVisible, setVisible] = useState(!shouldAnimateFirstVisit);
-  const domRef = useRef();
+  const container = useRef(null)
 
-  useEffect(() => {
-    if (!shouldAnimateFirstVisit) return undefined;
+  useLayoutEffect(() => {
+    if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
+    const elements = container.current.querySelectorAll(targets)
     const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.01, rootMargin: '0px 0px -5% 0px' });
+      let order = 0
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue
+        // Stagger only elements entering together, capped for large grids.
+        target.style.setProperty('--reveal-delay', Math.min(order++, 4) * 65 + 'ms')
+        target.classList.replace('reveal-pending', 'reveal-in')
+        observer.unobserve(target)
+      }
+    })
 
-    const current = domRef.current;
-    if (current) observer.observe(current);
+    elements.forEach(element => {
+      element.classList.add('reveal-pending')
+      observer.observe(element)
+    })
+    return () => {
+      observer.disconnect()
+      elements.forEach(element => {
+        element.classList.remove('reveal-pending', 'reveal-in')
+        element.style.removeProperty('--reveal-delay')
+      })
+    }
+  }, [])
 
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      className={`fade-in-section ${shouldAnimateFirstVisit ? 'first-visit-motion' : ''} ${isVisible ? 'is-visible' : ''} ${className}`}
-      ref={domRef}
-    >
-      {children}
-    </div>
-  );
+  return <div ref={container} className={`fade-in-section ${className}`}>{children}</div>
 }

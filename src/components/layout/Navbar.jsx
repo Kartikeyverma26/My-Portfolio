@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react'
-import { FiMenu, FiX } from 'react-icons/fi'
+import { FiMenu, FiX, FiArrowUpRight } from 'react-icons/fi'
 
 const navLinks = [
   { name: 'Home', href: '#home' },
   { name: 'About', href: '#about' },
   { name: 'Skills', href: '#skills' },
-  { name: 'Resume', href: '#education' },
+  { name: 'Education', href: '#education' },
   { name: 'Projects', href: '#projects' },
   { name: 'Contact', href: '#contact' },
 ]
@@ -15,35 +15,60 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      const ids = navLinks.map((l) => l.href.substring(1))
-      let current = 'home'
-      for (const id of ids) {
-        const el = document.getElementById(id)
-        if (el && window.scrollY >= el.offsetTop - 130) current = id
-      }
-      setActiveSection(current)
+    const sections = navLinks.map(({ href }) => document.querySelector(href))
+    const initialSection = sections.find(section => '#' + section.id === window.location.hash)
+    if (initialSection && window.scrollY === 0) {
+      initialSection.scrollIntoView({ behavior: 'instant' })
     }
-    handleScroll()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
+    const updateActive = (event) => {
+      const marker = window.innerHeight * 0.35
+      const current = sections.findLast(section => section.getBoundingClientRect().top <= marker)
+      const id = current?.id ?? 'home'
+      setActiveSection(id)
+
+      // Preserve incoming deep links on mount and avoid a history entry per section.
+      if (event?.type === 'scroll' && window.location.hash !== '#' + id) {
+        window.history.replaceState(window.history.state, '', '#' + id)
+      }
+    }
+    updateActive()
+    window.addEventListener('scroll', updateActive, { passive: true })
+    window.addEventListener('resize', updateActive)
+    return () => {
+      window.removeEventListener('scroll', updateActive)
+      window.removeEventListener('resize', updateActive)
+    }
   }, [])
 
-  const scrollTo = (e, id) => {
-    e.preventDefault()
-    setMobileMenuOpen(false)
-    const el = document.getElementById(id)
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const dismiss = event => {
+      if (event.key === 'Escape' || (event.type === 'pointerdown' && !event.target.closest('.site-header'))) {
+        setMobileMenuOpen(false)
+      }
     }
-  }
+    document.addEventListener('keydown', dismiss)
+    document.addEventListener('pointerdown', dismiss)
+    return () => {
+      document.removeEventListener('keydown', dismiss)
+      document.removeEventListener('pointerdown', dismiss)
+    }
+  }, [mobileMenuOpen])
+
+  const closeMenu = () => setMobileMenuOpen(false)
 
   return (
     <header
       className="site-header"
     >
+      <a className="site-brand" href="#home" onClick={closeMenu}>
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M10 11v18m12-18L10 21m6-5 9 13 7-18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span>Kartikey Verma</span>
+      </a>
       <nav className="nav-pill hidden xl:flex items-center" aria-label="Main navigation">
-        <div className="desktop-nav flex items-center">
+        <div className="desktop-nav" style={{ '--active-index': navLinks.findIndex(link => link.href === '#' + activeSection), '--link-count': navLinks.length }}>
           {navLinks.map((link) => {
             const id = link.href.substring(1)
             const isActive = activeSection === id
@@ -51,9 +76,9 @@ export default function Navbar() {
               <a
                 key={link.name}
                 href={link.href}
-                onClick={(e) => scrollTo(e, id)}
+                onClick={closeMenu}
                 className={`nav-link ${isActive ? 'is-active' : ''}`}
-                aria-current={isActive ? 'page' : undefined}
+                aria-current={isActive ? 'location' : undefined}
               >
                 {link.name}
               </a>
@@ -62,6 +87,7 @@ export default function Navbar() {
         </div>
       </nav>
 
+      <a className="btn-secondary header-resume" href="/Kartikey_Verma_Resume.pdf" target="_blank" rel="noreferrer">Resume <FiArrowUpRight /></a>
       <div className="mobile-nav-bar xl:hidden">
         <button
           className="mobile-menu-toggle"
@@ -87,9 +113,9 @@ export default function Navbar() {
               <a
                 key={link.name}
                 href={link.href}
-                onClick={(e) => scrollTo(e, id)}
+                onClick={closeMenu}
                 className={`mobile-nav-link ${isActive ? 'is-active' : ''}`}
-                aria-current={isActive ? 'page' : undefined}
+                aria-current={isActive ? 'location' : undefined}
               >
                 <span className="mobile-nav-index">{String(navLinks.indexOf(link) + 1).padStart(2, '0')}</span>
                 {link.name}
