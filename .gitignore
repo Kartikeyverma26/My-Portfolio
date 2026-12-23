@@ -1,7 +1,22 @@
-node_modules
-dist
-.DS_Store
+# Dependencies and generated output
+node_modules/
+dist/
+.vite/
+.vercel/
+coverage/
+*.log
+
+# Local credentials and overrides
 *.local
 .env
 .env.*
 !.env.example
+
+# Local tooling and scratch files
+.DS_Store
+Thumbs.db
+.idea/
+.github/modernize/.runtime/
+/mobile-preview.html
+/mobile-*.png
+/src/assets/*.zip
