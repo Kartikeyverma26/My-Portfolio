@@ -2,7 +2,7 @@
 
 A single-page React portfolio with five projects you can try in the browser. Move a shipment through TradeX, publish a result in EduResult, or check out a library book. Each preview uses sample records, so you can experiment without an account.
 
-[Live website](https://myportfolio-silk-nine-11.vercel.app/) ? [Project gallery](#projects) · [Screenshots](#screenshots) · [Run locally](#run-locally) · [Resume](public/Kartikey_Verma_Resume.pdf)
+[Live website](https://myportfolio-silk-nine-11.vercel.app/) · [Project gallery](#projects) · [Screenshots](#screenshots) · [Run locally](#run-locally) · [Resume](public/Kartikey_Verma_Resume.pdf)
 
 ![Portfolio home with Kartikey Verma's introduction and an illustrated stack connecting React, Spring Boot and MySQL](docs/screenshots/home.png)
 
@@ -45,9 +45,11 @@ Select an image to open it at full size.
 
 ## Run locally
 
-Use Node.js 22 or newer and npm. From the repository root, run the following commands.
+Use Node.js 22 or newer and npm. Clone the repository and start the development server.
 
 ```sh
+git clone https://github.com/Kartikeyverma26/My-Portfolio.git
+cd My-Portfolio
 npm ci
 npm run dev
 ```
@@ -123,12 +125,4 @@ sequenceDiagram
 
 ## Author
 
-Kartikey Verma ? [GitHub](https://github.com/Kartikeyverma26) ? [LinkedIn](https://www.linkedin.com/in/kartikey-verma-1121302b6/)
-
-## Project cover credits
-
-- [TradeX on Pexels](https://www.pexels.com/photo/aerial-shot-of-a-container-ship-21050923/)
-- [EduResult on Pexels](https://www.pexels.com/photo/friends-throwing-their-graduation-caps-7972743/)
-- [Library Management System on Pexels](https://www.pexels.com/photo/books-in-shelves-in-library-2908976/)
-- [Notes & Tasks on Pexels](https://www.pexels.com/photo/organized-workspace-with-to-do-checklist-37116245/)
-- [Stone Paper Scissors on Pexels](https://www.pexels.com/photo/rocks-in-paper-and-scissor-12091110/)
+Kartikey Verma · [GitHub](https://github.com/Kartikeyverma26) · [LinkedIn](https://www.linkedin.com/in/kartikey-verma-1121302b6/)
